@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-132-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco1323",
+  "ontologySha256": "1a614b166c61e6a6c76412c6f9eff97625ec978c606c5b44ce5da0b4d48d6c03",
+  "ontologyMetadataSha256": "91de007020606d66f4421354037e514c4a40e48d9b343a9cf44cf494da30cac2",
+  "sdkTreeSha256": "f7f5b52c7f704c5370b30fe123f76954df6c9a31ab3041e5899f657f96fe8945",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "487d80db959beb999596f2e39db3bade45448e0343daca28626c7cc78134d136"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "16c49663f830cad1fcb720c51d275f2821d77728f7f7c6373b64f778adba4348"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "24cef004557ec8569d3552978a924c58bc85a6e6e8457bea869f8ae627362b39"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "dad5c35deb3de621dd6ed74638e46fe91a6fb24ff9f5a34dba8693ee0db2d9c3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordInspectionResult.ts",
+      "sha256": "a53985e9594296cab3cf0e28371f13ad31d951f55882d331bf66bb83d76bd455"
+    },
+    {
+      "path": "sdk/ontology/actions/registerConstructionSite.ts",
+      "sha256": "96fe602f7a2585b030f806438b7676c9bff8b5b1a1e70313244686b47ca87f78"
+    },
+    {
+      "path": "sdk/ontology/actions/runAdvisorEvaluation.ts",
+      "sha256": "24456142600bbccb947649e5d4d72c3874b10554b00dcdaa358d999344285cbc"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGovernanceDecision.ts",
+      "sha256": "c59f760e84e9d64e5ba65727ec504b3698247a3ba267aef11ec3fc8898c148ba"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c2848e4b5f2f7c2f9a8c7b2e28b1ce7967dd4612891614c3c21477ebf5bdb24c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a7edd5f626e5f3097e003c6d4c7c359b3ef3b4ab5e4b3577f379cda3d01621ef"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "bfc22a8068f170ee0fe272c5e905ed332745fb61589b6f8deecb12b316a8d6c3"
+    },
+    {
+      "path": "sdk/ontology/objects/ConstructionAdvisor.ts",
+      "sha256": "be38d19558833891c4e7009e80c36160d1254b29610e93dbb6ea06a86f6c9869"
+    },
+    {
+      "path": "sdk/ontology/objects/ConstructionSite.ts",
+      "sha256": "1e87f77b44e52dd903ade326f05dbf7f2aa710693626d2aa5f369294b0346190"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "8a4ebfd405b9549c27ea415969f2ade8cbb8db8b7c4c335ea8f9fb9168b94aa2"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionRecord.ts",
+      "sha256": "34d8a88d842c5c36a002db1401de368abf2db872bb73fcfe28804350e264d501"
+    },
+    {
+      "path": "sdk/ontology/objects/PermitRecord.ts",
+      "sha256": "8dd6c8a5ff77f5ee93bfb42c8a4c1e3773c7733b6b8494796241eb0fa4417d4c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
