@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConstructionSite } from './ConstructionSite.js';
+import type { Isco1323SchemeEntry } from './Isco1323SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PermitRecord {
+export namespace Isco1323Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'issuedDate'
-    | 'issuingAuthority'
-    | 'permitId'
-    | 'permitType'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly site: $SingleLinkAccessor<ConstructionSite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1323SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,45 +64,45 @@ export namespace PermitRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PermitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly permitId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitType'
+     *   display name: 'RootCid'
      */
-    readonly permitType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace PermitRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PermitRecord, PermitRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1323Receipt, Isco1323Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PermitRecord.Props = keyof PermitRecord.Props,
-  > = $Osdk.Instance<PermitRecord, OPTIONS, K>;
+    K extends keyof Isco1323Receipt.Props = keyof Isco1323Receipt.Props,
+  > = $Osdk.Instance<Isco1323Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PermitRecord.Props = keyof PermitRecord.Props,
+    K extends keyof Isco1323Receipt.Props = keyof Isco1323Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PermitRecord extends $ObjectTypeDefinition {
+export interface Isco1323Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PermitRecord';
-  primaryKeyApiName: 'permitId';
+  apiName: 'Isco1323Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PermitRecord.ObjectSet;
-    props: PermitRecord.Props;
-    linksType: PermitRecord.Links;
-    strictProps: PermitRecord.StrictProps;
-    requiredProps: 'permitId';
-    apiName: 'PermitRecord';
-    description: "A permit document governing a construction site's operational window.";
-    displayName: 'Permit Record';
+    objectSet: Isco1323Receipt.ObjectSet;
+    props: Isco1323Receipt.Props;
+    linksType: Isco1323Receipt.Links;
+    strictProps: Isco1323Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1323Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1323.';
+    displayName: 'ISCO-1323 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface PermitRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<ConstructionSite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco1323SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'permitId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,45 +199,45 @@ export interface PermitRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'ReceiptId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      permitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitType'
+       *   display name: 'RootCid'
        */
-      permitType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeEntryId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface PermitRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PermitRecord';
+    rid: 'ri.Isco1323Receipt';
     status: 'ACTIVE';
-    titleProperty: 'permitId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PermitRecord = {
+export const Isco1323Receipt = {
   type: 'object',
-  apiName: 'PermitRecord',
+  apiName: 'Isco1323Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'permitId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PermitRecord',
+    rid: 'ri.Isco1323Receipt',
   },
-} satisfies PermitRecord & { internalDoNotUseMetadata: { rid: string } } as PermitRecord;
+} satisfies Isco1323Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1323Receipt;
