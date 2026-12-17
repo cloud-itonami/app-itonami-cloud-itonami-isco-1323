@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PermitRecord } from './PermitRecord.js';
-import type { InspectionRecord } from './InspectionRecord.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco1323ConceptNode } from './Isco1323ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConstructionSite {
+export namespace Isco1323CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'permitExpiryDate'
-    | 'permitIssuedDate'
-    | 'requiredInspections'
-    | 'siteId'
-    | 'siteName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly inspectionRecords: InspectionRecord.ObjectSet;
-    readonly permitRecords: PermitRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1323ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,39 +82,33 @@ export namespace ConstructionSite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitExpiryDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly permitExpiryDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitIssuedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly permitIssuedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredInspections'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requiredInspections: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteName'
-     */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace ConstructionSite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConstructionSite, ConstructionSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1323CrosswalkEdge, Isco1323CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConstructionSite.Props = keyof ConstructionSite.Props,
-  > = $Osdk.Instance<ConstructionSite, OPTIONS, K>;
+    K extends keyof Isco1323CrosswalkEdge.Props = keyof Isco1323CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1323CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConstructionSite.Props = keyof ConstructionSite.Props,
+    K extends keyof Isco1323CrosswalkEdge.Props = keyof Isco1323CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConstructionSite extends $ObjectTypeDefinition {
+export interface Isco1323CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConstructionSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco1323CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConstructionSite.ObjectSet;
-    props: ConstructionSite.Props;
-    linksType: ConstructionSite.Links;
-    strictProps: ConstructionSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'ConstructionSite';
-    description: 'A registered construction site with permit window and required-inspection set.';
-    displayName: 'Construction Site';
+    objectSet: Isco1323CrosswalkEdge.ObjectSet;
+    props: Isco1323CrosswalkEdge.Props;
+    linksType: Isco1323CrosswalkEdge.Links;
+    strictProps: Isco1323CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1323CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1323 concepts to external registries.';
+    displayName: 'ISCO-1323 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,42 @@ export interface ConstructionSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      inspectionRecords: $ObjectMetadata.Link<InspectionRecord, true>;
-      permitRecords: $ObjectMetadata.Link<PermitRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1323ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,39 +217,33 @@ export interface ConstructionSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitExpiryDate'
+       *   display name: 'OntologyVerificationState'
        */
-      permitExpiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitIssuedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      permitIssuedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredInspections'
+       *   display name: 'TargetConceptCode'
        */
-      requiredInspections: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetSchemeCode'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteName'
-       */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface ConstructionSite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ConstructionSite';
+    rid: 'ri.Isco1323CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConstructionSite = {
+export const Isco1323CrosswalkEdge = {
   type: 'object',
-  apiName: 'ConstructionSite',
+  apiName: 'Isco1323CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConstructionSite',
+    rid: 'ri.Isco1323CrosswalkEdge',
   },
-} satisfies ConstructionSite & { internalDoNotUseMetadata: { rid: string } } as ConstructionSite;
+} satisfies Isco1323CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1323CrosswalkEdge;
